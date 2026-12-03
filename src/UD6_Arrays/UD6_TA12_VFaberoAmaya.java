@@ -14,7 +14,7 @@ public class UD6_TA12_VFaberoAmaya {
         boolean mostrar, introducir, salir, error;
         final int TAMANO;
         int [] vector;
-        int i;
+        int i, posicion;
         char respuesta;
         Scanner sc = new Scanner(System.in);
 
@@ -51,8 +51,19 @@ public class UD6_TA12_VFaberoAmaya {
             }
 
             if (introducir) {
-
+                System.out.printf("%n¿En qué posición desea introducir el número? Hay %d posiciones: ", TAMANO);
+                posicion = sc.nextInt();
+                System.out.printf("¿Qué número desea introducir en la posición %d? Actual: %d. ", posicion, vector[posicion]);
+                vector[posicion] = sc.nextInt();
+                introducir = false;
+                sc.nextLine();
             }
+
+            if (error) {
+                System.out.println("Error, respuesta no válida.");
+                error = false;
+            }
+
             System.out.println();
         } while (!salir);
 
