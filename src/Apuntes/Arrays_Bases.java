@@ -1,6 +1,6 @@
 package Apuntes;
 
-public class Arrays {
+public class Arrays_Bases {
     public static void main(String[] args) {
 
         int [] notas;
