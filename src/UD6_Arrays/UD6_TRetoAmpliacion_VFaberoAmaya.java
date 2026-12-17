@@ -9,6 +9,7 @@ Hecho por: Víctor Fabero Amaya.
 
 package UD6_Arrays;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class UD6_TRetoAmpliacion_VFaberoAmaya {
@@ -16,7 +17,7 @@ public class UD6_TRetoAmpliacion_VFaberoAmaya {
         boolean cuadradoEsMayor, numeroLimiteValido;
         final int VALOR_NULO;
         int numeroLimite, contador, contadorArray, primo, contadorPrimo, multiplo;
-        int[] numerosNaturales;
+        int[] numerosNaturales, solucion;
         Scanner sc = new Scanner(System.in);
 
         contadorArray = 1;
@@ -78,14 +79,30 @@ public class UD6_TRetoAmpliacion_VFaberoAmaya {
             contadorArray++;
         }
 
-        contadorArray = 0;
-
         System.out.printf("Los números primos comprendidos entre el 2 y el %d son: ", numeroLimite);
+
+        contadorArray = 0;
+        contador = 0;
+
         while (contadorArray < numerosNaturales.length) {
             if (numerosNaturales[contadorArray] != VALOR_NULO) {
-                System.out.printf("%d, ", numerosNaturales[contadorArray]);
+                contador++;
             }
             contadorArray++;
         }
+
+        solucion = new int[contador];
+        contadorArray = 0;
+        contador = 0;
+
+        while (contador < numerosNaturales.length) {
+            if (numerosNaturales[contador] != VALOR_NULO) {
+                solucion[contadorArray] = numerosNaturales[contador];
+                contadorArray++;
+            }
+            contador++;
+        }
+
+        System.out.println(Arrays.toString(solucion));
     }
 }
