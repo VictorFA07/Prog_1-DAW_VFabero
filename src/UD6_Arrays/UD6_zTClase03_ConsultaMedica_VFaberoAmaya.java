@@ -8,5 +8,112 @@ Menú para la consulta médica, hay x sillas:
  */
 package UD6_Arrays;
 
+import java.util.Scanner;
+
 public class UD6_zTClase03_ConsultaMedica_VFaberoAmaya {
+    public static void main(String[] args) {
+
+        final int TAMANO_SALA, MAXIMO_URGENCIA;
+        boolean nuevoPaciente, verLista, recibirPaciente, llegaUrgencia, salir, error;
+        int contadorPacientes, contadorUrgencia, opcion, i;
+        String paciente, enConsulta, guion, auxiliar;
+        String[] pacientesNormal, pacientesUrgencia;
+        Scanner sc = new Scanner(System.in);
+
+        MAXIMO_URGENCIA = 20;
+        TAMANO_SALA = 10;
+        guion = "=";
+        error = false;
+        salir = false;
+        nuevoPaciente = false;
+        verLista = false;
+        recibirPaciente = false;
+        llegaUrgencia = false;
+        contadorPacientes = 0;
+        contadorUrgencia = 0;
+        enConsulta = null;
+        pacientesNormal = new String[TAMANO_SALA];
+        pacientesUrgencia = new String[MAXIMO_URGENCIA];
+
+        while (!salir) {
+            System.out.printf("%s \uD83E\uDDB7\uD83E\uDEA5 CONSULTA DE ODONTOLOGÍA \uD83E\uDEA5\uD83E\uDDB7 %s%n", guion.repeat(8), guion.repeat(8));
+            System.out.printf("1. Llega un nuevo paciente.%n");
+            System.out.printf("2. ver lista de pacientes.%n");
+            System.out.printf("3. Recibir el siguiente paciente.%n");
+            System.out.printf("4. Llega una urgencia (se atiende el siguiente).%n");
+            System.out.printf("0. Salir.%n");
+            System.out.printf("Introduzca la opción que desea: ");
+            opcion = sc.nextInt();
+            switch (opcion) {
+                case 1 -> nuevoPaciente = true;
+                case 2 -> verLista = true;
+                case 3 -> recibirPaciente = true;
+                case 4 -> llegaUrgencia = true;
+                case 0 -> salir = true;
+                default -> error = true;
+            }
+            System.out.printf("%s%n", guion.repeat(50));
+            if (nuevoPaciente) {
+                nuevoPaciente = false;
+                if ((contadorPacientes + contadorUrgencia) >= 10) {
+                    System.out.println("No se pueden añadir pacientes a la lista, ya está completa.");
+                    continue;
+                }
+                System.out.printf("Dime el nombre del paciente que quieres añadir a la lista, se añadirá a la posición %d: ", (contadorPacientes + contadorUrgencia + 1));
+                sc.nextLine();
+                pacientesNormal[contadorPacientes] = sc.nextLine();
+                contadorPacientes++;
+            }
+            if (verLista) {
+                verLista = false;
+                i = 0;
+                System.out.printf("En consulta: ");
+                if (enConsulta == null) {
+                    System.out.printf("no hay ningún paciente.%n");
+                } else {
+                    System.out.printf("%s.%n", enConsulta);
+                }
+                if ((contadorPacientes + contadorUrgencia) == 0) {
+                    System.out.printf("No hay pacientes en lista de espera por el momento.%n");
+                }
+                if (contadorUrgencia >= 1) {
+                    while ((i < contadorUrgencia) && (pacientesUrgencia[i] != null)) {
+                        System.out.printf("%d. %s (\uD83D\uDEA8 URGENCIA \uD83D\uDEA8).%n", (i + 1), pacientesUrgencia[i]);
+                        i++;
+                    }
+                }
+                if (contadorPacientes >= 1) {
+                    while ((i < contadorPacientes) && (pacientesNormal[i] != null)) {
+                        System.out.printf("%d. %s.%n", (i + 1), pacientesNormal[i]);
+                        i++;
+                    }
+                }
+            }
+            if (recibirPaciente) {
+                recibirPaciente = false;
+                if ((contadorPacientes + contadorUrgencia) == 0) {
+                    System.out.println("No hay pacientes a los que atender.");
+                    continue;
+                }
+                if (contadorUrgencia >= 1) {
+                    enConsulta = pacientesUrgencia[0];
+                    for (int j = 0; j < pacientesUrgencia.length; j++) {
+                        pacientesUrgencia[j] = pacientesUrgencia[j + 1];
+                    }
+                    continue;
+                }
+                enConsulta = pacientesNormal[0];
+                for (int j = 0; j < pacientesNormal.length - 1; j++) {
+                    pacientesNormal[j] = pacientesNormal[j + 1];
+                }
+            }
+            if (llegaUrgencia) {
+                llegaUrgencia = false;
+            }
+            if (error) {
+                System.out.println("Opción incorrecta, por favor, responda con un número del 0 al 4.");
+                error = false;
+            }
+        }
+    }
 }
