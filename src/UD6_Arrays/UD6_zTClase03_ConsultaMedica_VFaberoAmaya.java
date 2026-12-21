@@ -15,8 +15,8 @@ public class UD6_zTClase03_ConsultaMedica_VFaberoAmaya {
 
         final int TAMANO_SALA, MAXIMO_URGENCIA;
         boolean nuevoPaciente, verLista, recibirPaciente, llegaUrgencia, salir, error;
-        int contadorPacientes, contadorUrgencia, opcion, i;
-        String paciente, enConsulta, guion, auxiliar;
+        int contadorPacientes, contadorUrgencia, opcion, i, k;
+        String enConsulta, guion;
         String[] pacientesNormal, pacientesUrgencia;
         Scanner sc = new Scanner(System.in);
 
@@ -82,9 +82,11 @@ public class UD6_zTClase03_ConsultaMedica_VFaberoAmaya {
                         i++;
                     }
                 }
+                k = i;
+                i = 0;
                 if (contadorPacientes >= 1) {
                     while ((i < contadorPacientes) && (pacientesNormal[i] != null)) {
-                        System.out.printf("%d. %s.%n", (i + 1), pacientesNormal[i]);
+                        System.out.printf("%d. %s.%n", (k + i + 1), pacientesNormal[i]);
                         i++;
                     }
                 }
@@ -93,27 +95,36 @@ public class UD6_zTClase03_ConsultaMedica_VFaberoAmaya {
                 recibirPaciente = false;
                 if ((contadorPacientes + contadorUrgencia) == 0) {
                     System.out.println("No hay pacientes a los que atender.");
+                    enConsulta = null;
                     continue;
                 }
                 if (contadorUrgencia >= 1) {
                     enConsulta = pacientesUrgencia[0];
-                    for (int j = 0; j < pacientesUrgencia.length; j++) {
+                    for (int j = 0; j < pacientesUrgencia.length - 1; j++) {
                         pacientesUrgencia[j] = pacientesUrgencia[j + 1];
                     }
+                    contadorUrgencia--;
                     continue;
                 }
                 enConsulta = pacientesNormal[0];
                 for (int j = 0; j < pacientesNormal.length - 1; j++) {
                     pacientesNormal[j] = pacientesNormal[j + 1];
                 }
+                contadorPacientes--;
             }
             if (llegaUrgencia) {
                 llegaUrgencia = false;
+                System.out.printf("Dime el nombre del paciente que llega de urgencia: ");
+                sc.nextLine();
+                pacientesUrgencia[contadorUrgencia] = sc.nextLine();
+                contadorUrgencia++;
             }
             if (error) {
                 System.out.println("Opción incorrecta, por favor, responda con un número del 0 al 4.");
                 error = false;
             }
         }
+        System.out.println("Programa cerrado con éxito.");
+        System.out.printf("%s%n", guion.repeat(50));
     }
 }
