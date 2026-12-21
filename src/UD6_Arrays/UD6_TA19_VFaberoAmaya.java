@@ -12,23 +12,14 @@ import java.util.Scanner;
 public class UD6_TA19_VFaberoAmaya {
     public static void main(String[] args) {
 
-        int[] puntuaciones;
-        int puntuacion, i, pasada, auxiliar;
+        int[] puntuaciones, puntuacionesInversa;
+        int puntuacion, i, j;
         Scanner sc = new Scanner(System.in);
 
-        pasada = 1;
         i = 0;
-        String[] jugadores = {
-                "Magnus Carlsen",
-                "Gotham Chess",
-                "Fabiano Caruana",
-                "Hikaru Nakamura",
-                "Jaime Capote",
-                "Javokhir Sindarov",
-                "Wesley So",
-                "Johan Liebert",
-        };
+        String[] jugadores = {"Magnus Carlsen", "Gotham Chess", "Fabiano Caruana", "Hikaru Nakamura", "Jaime Capote", "Javokhir Sindarov", "Wesley So", "Johan Liebert",};
         puntuaciones = new int[jugadores.length];
+        puntuacionesInversa = new int[puntuaciones.length];
 
         while (i < jugadores.length) {
             System.out.printf("¿Cuántos puntos tiene %s en el ranking (va de 1000 a 2800)? ", jugadores[i]);
@@ -42,20 +33,16 @@ public class UD6_TA19_VFaberoAmaya {
             } while (1 == 1);
             i++;
         }
-
         i = 0;
-        while (pasada < puntuaciones.length) {
-            while (i < puntuaciones.length - pasada) {
-                if (puntuaciones[i] > puntuaciones[i + 1]) {
-                    auxiliar = puntuaciones[i];
-                    puntuaciones[i] = puntuaciones[i + 1];
-                    puntuaciones[i + 1] = auxiliar;
-                }
-                i++;
-            }
-            pasada++;
+        j = puntuaciones.length - 1;
+        Arrays.sort(puntuaciones);
+
+        while (i < puntuaciones.length) {
+            puntuacionesInversa[j] = puntuaciones[i];
+            j--;
+            i++;
         }
 
-        System.out.println(Arrays.toString(puntuaciones));
+        System.out.println(Arrays.toString(puntuacionesInversa));
     }
 }
